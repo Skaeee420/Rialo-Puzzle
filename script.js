@@ -114,9 +114,7 @@
     isPlaying = false;
     const elapsed = (performance.now() - startTime) / 1000;
     draw();
-    winStatsEl.textContent = `Langkah: ${moves} • Waktu: ${elapsed.toFixed(
-      1
-    )}s`;
+    winStatsEl.textContent = `Steps: ${moves} • Times: ${elapsed.toFixed(1)}s`;
     winEl.style.display = "flex";
   }
 
@@ -166,12 +164,12 @@
         }
       }
     }
-    movesEl.textContent = "Langkah: " + moves;
+    movesEl.textContent = "Steps: " + moves;
     if (isPlaying) {
       const elapsed = (performance.now() - startTime) / 1000;
-      timerEl.textContent = "Waktu: " + elapsed.toFixed(1) + "s";
+      timerEl.textContent = "Times: " + elapsed.toFixed(1) + "s";
     } else if (winEl.style.display === "none") {
-      timerEl.textContent = "Waktu: 0.0s";
+      timerEl.textContent = "Times: 0.0s";
     }
   }
 
