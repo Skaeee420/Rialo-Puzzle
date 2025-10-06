@@ -1,0 +1,233 @@
+/* style.css */
+/* Variabel Warna */
+:root {
+  --bg: #111;
+  --fg: #eee;
+  --accent: #ffb700;
+  --outline: #ffffff;
+  --tile-bg: #0a0a0a;
+  --blank-border: #00aaff;
+}
+
+/* Global & Layout */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: linear-gradient(135deg, #101010, #1f1f1f);
+  color: var(--fg);
+  font-family: "Inter", Segoe UI, Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 28px;
+  max-width: 700px; /* Diperluas untuk mengakomodasi info di samping */
+  width: 100%;
+}
+
+h1 {
+  margin: 0;
+  font-size: 40px !important ;
+  letter-spacing: 1.5px;
+  font-weight: 800 !important;
+  color: var(--accent) !important;
+  text-shadow: 0 0 5px rgba(255, 183, 0, 0.3);
+}
+
+/* PERUBAHAN UTAMA: #game-area kini adalah Flex Container Horizontal */
+#game-area {
+  position: relative;
+  /* width: 320px; <--- DIHAPUS */
+  display: flex;
+  flex-direction: row; /* Konten sejajar horizontal */
+  align-items: flex-start; /* Sejajarkan ke atas */
+  gap: 20px; /* Jarak antara canvas dan kotak info menang */
+  margin-top: 10px;
+}
+
+canvas {
+  background: var(--tile-bg);
+  border: 8px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+  touch-action: none;
+}
+
+/* Info & Kontrol */
+#info {
+  display: flex;
+  justify-content: space-between; /* stats kiri, buttons kanan */
+  align-items: center;
+  width: 100%;
+  max-width: 320px; /* Batasi lebar agar seragam dengan canvas saat di bawah */
+  gap: 10px;
+  padding: 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ccc;
+  margin-top: 10px; /* Jarak dari #game-area */
+}
+
+.info-stats-group {
+  display: flex;
+  gap: 8px;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  background: #333;
+  border: none;
+  color: var(--fg);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 4px #1a1a1a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+}
+
+.btn:hover {
+  background: #444;
+  box-shadow: 0 4px #101010;
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px #101010;
+}
+
+/* Overlay - Ganti menjadi gaya default untuk #win */
+.overlay {
+  /* Hapus position: fixed, inset: 0, backdrop-filter */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  backdrop-filter: none;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* #win Box Style Baru (Di samping canvas) */
+#win {
+  display: none; /* Akan diatur oleh JS */
+  background: #222;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+  max-width: 180px; /* Ukuran yang bagus untuk di samping 300px canvas */
+  min-height: 284px; /* Agar tingginya mendekati tinggi canvas (300px - 8px border * 2) */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  justify-content: space-around; /* Menyebar konten secara vertikal */
+}
+
+/* #splash Overlay (Harus tetap menjadi overlay layar penuh) */
+#splash {
+  position: fixed;
+  inset: 0;
+  background: url("images/rialoo.png") center/cover no-repeat;
+  backdrop-filter: blur(4px);
+}
+
+.overlay h2 {
+  margin: 0 0 10px 0;
+  font-size: 32px;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.small {
+  font-size: 14px;
+  color: #000000;
+  margin-top: 5px;
+}
+
+#win h2 {
+  font-size: 28px;
+  margin-bottom: 0px;
+}
+
+#win .small {
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.hint {
+  margin-top: 20px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+#splash .small {
+  color: #000000;
+}
+
+#splash .hint {
+  color: #000000;
+}
+
+#win .hint {
+  color: var(--accent);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+  margin-top: 15px;
+}
+
+footer {
+  font-size: 12px;
+  color: #888;
+  margin-top: 15px;
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+  .container {
+    padding: 15px;
+  }
+
+  #game-area {
+    flex-direction: column; /* Kembalikan ke susunan vertikal */
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+  }
+
+  canvas {
+    width: 300px;
+    height: 300px;
+  }
+
+  #info {
+    max-width: 300px; /* Batasi lebar di perangkat kecil */
+    padding: 0;
+  }
+
+  #win {
+    max-width: 300px; /* Lebar penuh di bawah canvas */
+    min-height: auto; /* Biarkan tinggi menyesuaikan konten */
+    margin-top: -5px; /* Sedikit rapatkan dengan canvas */
+  }
+
+  .btn {
+    padding: 6px 10px;
+  }
+}

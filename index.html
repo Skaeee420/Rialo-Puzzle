@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Rialo Puzzle</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Rialo Puzzle</h1>
+
+      <div id="game-area">
+        <canvas id="puzzle" width="300" height="300"></canvas>
+
+        <div id="win" class="overlay" style="display: none">
+          <h2>ANDA MENANG! 🎉</h2>
+          <div id="win-stats" class="small"></div>
+          <div class="hint">
+            Tekan <b>R</b> untuk Main Ulang • Tekan <b>Q</b> untuk Keluar
+          </div>
+        </div>
+      </div>
+
+      <div id="info">
+        <div class="info-stats-group">
+          <div id="moves" class="info-stat">Langkah: 0</div>
+          <div id="timer" class="info-stat">Waktu: 0.0s</div>
+        </div>
+        <div class="button-group">
+          <button id="btn-start" class="btn">Mulai Ulang</button>
+          <a href="index.html" class="btn">Kembali</a>
+        </div>
+      </div>
+
+      <div id="splash" class="overlay" style="display: flex">
+        <h2>RIALO PUZZLE</h2>
+        <div class="small">
+          Use the Arrow Keys, Swipe, or Click on the tiles to move.
+        </div>
+        <div class="small">The tiles are numbered as clues.</div>
+        <div class="hint">
+          Press <b>SPACE</b> or Click
+          <button id="start-btn-s" class="btn mt-2">Start Game</button>
+        </div>
+      </div>
+
+      <footer>Dibuat oleh Mantle57222</footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
